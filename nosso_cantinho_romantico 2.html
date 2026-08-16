@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosso Cantinho ❤️</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    font-family:Arial,sans-serif; background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+    color:#5a2940; padding:20px;
+  }
+  .app{
+    width:min(430px,100%); background:white; border-radius:28px; padding:28px;
+    box-shadow:0 15px 40px rgba(130,45,85,.18); text-align:center;
+  }
+  .heart{font-size:54px; animation:pulse 1.5s infinite}
+  @keyframes pulse{50%{transform:scale(1.12)}}
+  h1{margin:8px 0;color:#d94f83}
+  p{line-height:1.5}
+  .progress{height:8px;background:#f6dbe6;border-radius:10px;margin:20px 0}
+  .bar{height:100%;width:0;background:#e85c91;border-radius:10px;transition:.3s}
+  .question{font-size:22px;font-weight:bold;margin:25px 0 18px}
+  .options{display:grid;gap:10px}
+  button{
+    border:0;border-radius:16px;padding:14px;font-size:16px;cursor:pointer;
+    background:#fff0f5;color:#7b3152;transition:.2s;
+  }
+  button:hover{transform:translateY(-2px);background:#ffdce9}
+  .next{margin-top:18px;background:#df5487;color:white;width:100%;font-weight:bold}
+  .hidden{display:none}
+  .final{font-size:19px;line-height:1.7}
+  .restart{background:#f7d1df;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="quiz">
+    <div class="heart">❤️</div>
+    <h1>Nosso Cantinho</h1>
+    <p>Um joguinho só para descobrir um pouquinho mais sobre você.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+    <button class="next hidden" id="next">Próxima 💕</button>
+  </div>
+
+  <div id="final" class="hidden">
+    <div class="heart">💖</div>
+    <h1>Chegamos ao final!</h1>
+    <p class="final">
+      “De todas as coisas bonitas que a vida poderia me dar,
+      você foi a que eu mais amei encontrar. Obrigado por fazer
+      meus dias mais felizes, por cada sorriso e por cada momento
+      ao seu lado. Eu espero continuar construindo muitos momentos
+      com você. Te amo muito, hoje e sempre. ❤️”
+    </p>
+    <button class="restart" onclick="location.reload()">Jogar de novo 🔄</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  ["O que você mais gosta de fazer comigo?", ["Conversar 💬","Assistir algo 🎬","Sair juntos 🌹","Dar risada 😂"]],
+  ["Qual é a sua comida favorita?", ["Pizza 🍕","Hambúrguer 🍔","Macarrão 🍝","Outra 😋"]],
+  ["Qual momento nosso você mais gosta?", ["Quando conversamos ❤️","Quando saímos ✨","Quando rimos 😂","Todos 🥹"]],
+  ["Qual lugar você gostaria de conhecer comigo?", ["Praia 🏖️","Paris 🗼","Um lugar tranquilo 🌅","Qualquer lugar, se for com você 💕"]],
+  ["O que mais te faz sorrir?", ["Uma mensagem minha 💌","Uma surpresa 🎁","Uma piada 😂","Um abraço 🤗"]],
+  ["Se nosso relacionamento fosse uma música, seria mais...", ["Calminha 🎵","Alegre 🎶","Romântica 💕","Agitada 😎"]],
+  ["Qual apelido você mais gosta?", ["Amor ❤️","Meu bem 🥰","Princesa 👑","Outro 😄"]],
+  ["Uma coisa que você gostaria de fazer comigo?", ["Viajar ✈️","Tirar muitas fotos 📸","Ter um dia só nosso 💗","Viver várias aventuras 🌎"]]
+];
+
+let i=0, selected=false;
+const q=document.getElementById("question"), opts=document.getElementById("options");
+const next=document.getElementById("next"), bar=document.getElementById("bar");
+
+function render(){
+  selected=false; next.classList.add("hidden");
+  q.textContent=questions[i][0]; opts.innerHTML="";
+  questions[i][1].forEach(answer=>{
+    const b=document.createElement("button");
+    b.textContent=answer;
+    b.onclick=()=>{ selected=true; [...opts.children].forEach(x=>x.style.opacity=".55"); b.style.opacity="1"; next.classList.remove("hidden"); };
+    opts.appendChild(b);
+  });
+  bar.style.width=((i)/questions.length*100)+"%";
+}
+next.onclick=()=>{
+  if(!selected)return;
+  i++;
+  if(i<questions.length) render();
+  else {document.getElementById("quiz").classList.add("hidden");document.getElementById("final").classList.remove("hidden");}
+};
+render();
+</script>
+</body>
+</html>
